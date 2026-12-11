@@ -98,7 +98,7 @@ curl -X POST localhost:8080/api/tasks -H "Content-Type: application/json" -d '{"
 | Metric | Value |
 |--------|-------|
 | Backend image size (multi-stage, slim) | 206 MB (50.5 MB compressed) |
-| Same app on full `python:3.12`, single stage | 1.64 GB (434 compressed) |
+| Same app on full `python:3.12`, single stage | 1.68 GB (434 MB compressed) |
 | Rebuild after a code change (cached deps) | ~5 s (pip layer cached) |
 
 ---
