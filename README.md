@@ -35,7 +35,7 @@ The focus of this project is the container setup: small and secure images, servi
 ## Quick Start
 
 ```bash
-git clone https://github.com/<your-username>/three-tier-app-docker.git
+git clone https://github.com/Prathip2826/three-tier-app-docker.git
 cd three-tier-app-docker
 cp .env.example .env          # set your own POSTGRES_PASSWORD
 docker compose up -d --build
@@ -125,7 +125,7 @@ docker compose exec backend kill 1
 sleep 10 && docker compose ps                     # backend is back (restart policy)
 
 # 6. Image vulnerability scan
-trivy image <dockerhub-user>/three-tier-backend:v1.0.0
+trivy image prathip2826/three-tier-backend:v1.0.0
 ```
 
 ---
@@ -137,7 +137,7 @@ docker login
 docker compose build
 docker compose push backend
 ```
-Image: `docker.io/<dockerhub-user>/three-tier-backend:v1.0.0`
+Image: `docker.io/prathip2826/three-tier-backend:v1.0.0`
 
 ---
 
