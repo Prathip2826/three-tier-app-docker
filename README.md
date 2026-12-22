@@ -5,6 +5,7 @@ A containerised three-tier web application: **Nginx** (web tier) → **Flask + G
 The focus of this project is the container setup: small and secure images, service health checks, network isolation and persistent data.
 
 [![CI](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml)
+[![CI](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white)
@@ -129,7 +130,20 @@ trivy image prathip2826/three-tier-backend:v1.0.0
 ```
 
 ---
+## CI Pipeline
 
+Every pull request and every push to `main` runs a GitHub Actions workflow ([`ci.yml`](.github/workflows/ci.yml)) on a fresh Ubuntu runner:
+
+| Job | What it does |
+|-----|--------------|
+| Build backend image | Builds the multi-stage backend image |
+| Compose smoke test | Starts the full stack with `docker compose up --wait`, then calls `/api/health` and `/api/tasks` through Nginx. Shows container logs if anything fails and always tears the stack down |
+
+The smoke test reuses the services' own health checks, so the pipeline passes only if all three tiers come up healthy.
+
+![CI runs](docs/screenshots/05-ci-pr-checks.png)
+
+---
 ## Docker Hub
 
 ```bash
