@@ -5,6 +5,7 @@ A containerised three-tier web application: **Nginx** (web tier) → **Flask + G
 The focus of this project is the container setup: small and secure images, service health checks, network isolation and persistent data.
 
 [![CI](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml)
+[![CI](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/Prathip2826/three-tier-app-docker/actions/workflows/ci.yml)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white)
